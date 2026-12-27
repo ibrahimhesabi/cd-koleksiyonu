@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CD Rafım</title>
+<style>
+:root{--bg:#e9edf0;--kart:#fff;--yazi:#17212b;--cizgi:#b7c2cc;--vurgu:#3b4cc0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#161c23;--kart:#222b35;--yazi:#e8eef3;--cizgi:#465462;--vurgu:#8c9cff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:900px;padding:20px;background:var(--bg);color:var(--yazi);font:16px/1.5 "Trebuchet MS",sans-serif}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--kart);border:1px solid var(--cizgi);border-radius:4px;padding:7px 10px}
+button{cursor:pointer}
+button.ana{border-color:var(--vurgu);color:var(--vurgu);font-weight:bold}
+.sira{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sira>input{flex:1;min-width:150px}
+#raf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;padding:10px 0;border-bottom:10px solid var(--cizgi);min-height:230px}
+.sirt{height:210px;width:34px;padding:8px 0;writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;border:0;border-radius:2px;font-size:14px}
+.sirt.secili{outline:3px solid var(--vurgu);transform:translateY(-10px)}
+#detay,form{background:var(--kart);padding:16px;margin-top:16px;border-radius:6px}
+#detay img{width:180px;max-width:100%;float:right;margin:0 0 8px 12px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+form textarea{grid-column:1/-1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>CD Rafım</h1>
+<p id="sayi"></p>
+
+<div class="sira">
+  <input id="ara" placeholder="Sanatçı, albüm, tür, yıl veya şarkı ara">
+  <select id="liste"><option value="raf">Koleksiyonum</option><option value="istek">İstek listem</option></select>
+  <button id="rastgele" class="ana">Bugün ne dinlesem?</button>
+</div>
+
+<div id="raf"></div>
+<div id="detay" hidden></div>
+
+<div class="sira">
+  <input id="barkod" inputmode="numeric" placeholder="Barkod numarası">
+  <button id="bul" class="ana">Barkoddan bul</button>
+  <button id="yeni">Elle ekle</button>
+</div>
+<p id="durum" role="status"></p>
+
+<form id="form" hidden>
+  <input name="sanatci" placeholder="Sanatçı" required>
+  <input name="album" placeholder="Albüm" required>
+  <input name="yil" placeholder="Yıl">
+  <input name="tur" placeholder="Tür">
+  <input name="kapak" placeholder="Kapak resmi adresi">
+  <input name="not" placeholder="Not">
+  <select name="yer"><option value="raf">Koleksiyonuma</option><option value="istek">İstek listeme</option></select>
+  <textarea name="sarkilar" rows="6" placeholder="Şarkılar (her satıra bir tane)"></textarea>
+  <input type="hidden" name="barkod">
+  <button class="ana">Kaydet</button>
+  <button type="button" id="vazgec">Vazgeç</button>
+</form>
+
+<div class="sira">
+  <button id="indir">Yedeği indir (collection.json)</button>
+  <label>Yedek yükle: <input type="file" id="yukle" accept=".json"></label>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), form=$('form'), F=form.elements;
+let cds=[], duzenlenen=null, secili=null;
+const temiz=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+
+function kaydet(){
+  try{localStorage.setItem('cdler',JSON.stringify(cds))}
+  catch{$('durum').textContent='Tarayıcı kaydedemedi. Yedeği indir.'}
+}
+async function basla(){
+  let kayit=null;
+  try{kayit=localStorage.getItem('cdler')}catch{}
+  try{
+    if(kayit) cds=JSON.parse(kayit);
+    else { const r=await fetch('collection.json'); if(r.ok) cds=await r.json(); }
+  }catch{}
+  ciz();
+}
+function gorunen(){
+  const q=$('ara').value.toLocaleLowerCase('tr');
+  return cds.filter(c=>c.yer===$('liste').value &&
+    [c.sanatci,c.album,c.tur,c.yil,c.sarkilar].join(' ').toLocaleLowerCase('tr').includes(q))
+    .sort((a,b)=>a.sanatci.localeCompare(b.sanatci,'tr'));
+}
+function ciz(){
+  const g=gorunen();
+  $('sayi').textContent=`Rafta ${cds.filter(c=>c.yer==='raf').length} CD, istek listesinde ${cds.filter(c=>c.yer==='istek').length}`;
+  $('raf').innerHTML=g.map(c=>{
+    const ton=[...c.sanatci].reduce((t,h)=>t+h.charCodeAt(0)*7,0)%360;
+    return `<button class="sirt${c.id===secili?' secili':''}" data-id="${temiz(c.id)}" style="background:hsl(${ton} 45% 36%)">${temiz(c.sanatci)}, ${temiz(c.album)}</button>`;
+  }).join('') || '<p>Burada CD yok. Aşağıdan ekleyebilirsin.</p>';
+  if(!g.some(c=>c.id===secili)) $('detay').hidden=true;
+}
+function goster(id){
+  const c=cds.find(x=>x.id===id); secili=id; ciz();
+  $('detay').hidden=false;
+  $('detay').innerHTML=`${c.kapak?`<img src="${temiz(c.kapak)}" alt="Kapak" onerror="this.remove()">`:''}
+    <h2>${temiz(c.album)}</h2><p>${temiz(c.sanatci)}<br>${temiz(c.yil)} ${temiz(c.tur)}<br>${temiz(c.not)}</p>
+    <ol>${(c.sarkilar||'').split('\n').filter(Boolean).map(s=>`<li>${temiz(s)}</li>`).join('')}</ol>
+    <div class="sira"><button id="duzenle">Düzenle</button><button id="sil">Sil</button></div>`;
+  $('duzenle').onclick=()=>formAc(c,c.id);
+  let onay=false;
+  $('sil').onclick=e=>{
+    if(!onay){onay=true;e.target.textContent='Emin misin? Tekrar bas';return}
+    cds=cds.filter(x=>x.id!==id); kaydet(); ciz();
+  };
+}
+function formAc(veri={},id=null){
+  form.reset(); F.namedItem('barkod').value=''; duzenlenen=id;
+  for(const [k,v] of Object.entries({yer:$('liste').value,...veri})) if(F.namedItem(k)) F.namedItem(k).value=v;
+  form.hidden=false; form.scrollIntoView();
+}
+form.onsubmit=e=>{
+  e.preventDefault();
+  const c=Object.fromEntries(new FormData(form));
+  c.id=duzenlenen||String(Date.now());
+  cds=cds.filter(x=>x.id!==c.id).concat(c);
+  kaydet(); form.hidden=true; $('liste').value=c.yer; $('ara').value=''; goster(c.id);
+};
+async function api(yol){
+  const r=await fetch('https://musicbrainz.org/ws/2/'+yol+'&fmt=json');
+  if(!r.ok) throw new Error();
+  return r.json();
+}
+$('bul').onclick=async()=>{
+  const kod=$('barkod').value.replace(/\D/g,'');
+  if(!kod){$('durum').textContent='Kutudaki barkod numarasını yaz.';return}
+  if(cds.some(c=>c.barkod===kod && c.yer==='raf')){$('durum').textContent='Bu CD zaten rafında.';return}
+  $('bul').disabled=true; $('durum').textContent='Aranıyor...';
+  try{
+    const a=(await api('release?query=barcode:'+kod)).releases[0];
+    if(!a){$('durum').textContent='Bulunamadı. "Elle ekle" ile girebilirsin.'}
+    else{
+      await bekle(1100);
+      const d=await api(`release/${a.id}?inc=recordings`);
+      formAc({sanatci:a['artist-credit'].map(x=>x.name+(x.joinphrase||'')).join(''),album:a.title,
+        yil:(a.date||'').slice(0,4),kapak:`https://coverartarchive.org/release/${a.id}/front-250`,
+        sarkilar:d.media.flatMap(m=>(m.tracks||[]).map(t=>t.title)).join('\n')});
+      F.namedItem('barkod').value=kod;
+      $('durum').textContent='Bilgileri kontrol edip kaydet.';
+    }
+  }catch{$('durum').textContent='MusicBrainz\'e ulaşılamadı. Biraz sonra tekrar dene.'}
+  await bekle(1100); $('bul').disabled=false;
+};
+$('yeni').onclick=()=>{formAc()};
+$('vazgec').onclick=()=>form.hidden=true;
+$('raf').onclick=e=>{const b=e.target.closest('.sirt');if(b)goster(b.dataset.id)};
+$('ara').oninput=$('liste').onchange=ciz;
+$('rastgele').onclick=()=>{
+  $('liste').value='raf'; $('ara').value='';
+  const g=gorunen(); if(!g.length){ciz();return}
+  goster(g[Math.floor(Math.random()*g.length)].id); $('detay').scrollIntoView();
+};
+$('indir').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(cds,null,1)],{type:'application/json'}));
+  a.download='collection.json'; a.click();
+};
+$('yukle').onchange=async e=>{
+  try{
+    const veri=JSON.parse(await e.target.files[0].text());
+    if(!Array.isArray(veri)) throw 0;
+    cds=veri; kaydet(); ciz(); $('durum').textContent='Yedek yüklendi.';
+  }catch{$('durum').textContent='Bu dosya okunamadı. collection.json seç.'}
+};
+basla();
+</script>
+</body>
+</html>
