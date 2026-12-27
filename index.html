@@ -6,38 +6,44 @@
 <title>CD Rafım</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef0f7;--kart:#fff;--yazi:#16172b;--soluk:#626580;--cizgi:#d5d8e8;--vurgu:#5236d6;--ters:#fff;color-scheme:light}
-:root[data-tema=dark]{--bg:#111225;--kart:#1c1e38;--yazi:#eff0ff;--soluk:#a2a5c6;--cizgi:#32355a;--vurgu:#b4a4ff;--ters:#111225;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:20px}
-header,.sira{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-h1{font-size:clamp(40px,8vw,72px);line-height:1;margin:0 auto 0 0;letter-spacing:-.03em}
-input,select,textarea,button{font:inherit;color:inherit;background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:9px 13px;min-width:0}
-button{cursor:pointer}
-.ana,.sekme[aria-pressed=true]{background:var(--vurgu);border-color:var(--vurgu);color:var(--ters)}
-#ara{width:100%;font-size:18px;margin:20px 0 10px;padding:14px 18px}
-#sayi{color:var(--soluk)}
-#raf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 24px}
-.cd{all:unset;cursor:pointer;display:block}
-.cd:focus-visible{outline:3px solid var(--vurgu)}
-.kutu{position:relative;aspect-ratio:1;margin-bottom:8px}
-.kapak,.disk{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;object-fit:cover}
-.kapak{display:grid;place-items:center;padding:12px;text-align:center;background:var(--kart);border-left:9px solid var(--vurgu);box-shadow:0 8px 20px #0003}
-.disk{inset:4%;width:92%;height:92%;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 9%,#aaa 10% 16%,transparent 17%),conic-gradient(#d9dbe8,#9fd8e8,#e6c4ee,#d9dbe8,#f3e2a9,#d9dbe8);transition:transform .3s}
-.cd:hover .disk,.cd:focus-visible .disk{transform:translateX(18%) rotate(60deg)}
-.cd b,.cd small{display:block}
-small{color:var(--soluk)}
-dialog{width:min(720px,94vw);max-height:92vh;border:1px solid var(--cizgi);border-radius:16px;background:var(--kart);color:var(--yazi);padding:22px}
-dialog::backdrop{background:#0009}
-.resimler{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.resimler img{width:100%;aspect-ratio:1;object-fit:contain}
-dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px}dt{color:var(--soluk)}dd{margin:0}
-li span{float:right;color:var(--soluk)}
-.alanlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
-label{display:grid;font-size:14px;color:var(--soluk)}
-label input,label select,textarea{color:var(--yazi);background:var(--bg);width:100%}
-@media(prefers-reduced-motion:reduce){.disk{transition:none}}
+:root{--bg:#f3f4fa;--kart:#fff;--yazi:#141526;--soluk:#5d6080;--cizgi:#dfe1ef;--vurgu:#5a32e0;--iki:#e0369a;--ters:#fff;--golge:0 18px 40px -18px #2a206a66;color-scheme:light}
+:root[data-tema=dark]{--bg:#0d0e1c;--kart:#181a30;--yazi:#f1f1ff;--soluk:#9fa2c8;--cizgi:#2b2e50;--vurgu:#b29dff;--iki:#ff7ac6;--ters:#0d0e1c;--golge:0 22px 50px -18px #000c;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px clamp(16px,4vw,40px) 60px}
+header,.sira{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1{font-size:28px;font-weight:800;margin:0 auto 0 0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,54px);line-height:1.02;letter-spacing:-.035em;margin:0 0 8px}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:10px 15px;min-width:0}
+button{cursor:pointer;transition:border-color .2s,transform .2s}button:hover{border-color:var(--vurgu)}button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--iki);outline-offset:2px}
+.ana,.sekme[aria-pressed=true]{background:var(--vurgu);border-color:var(--vurgu);color:var(--ters);font-weight:800}
+#vitrin{display:grid;grid-template-columns:1fr minmax(0,380px);gap:40px;align-items:center;margin:28px 0;padding:clamp(22px,5vw,52px);border-radius:28px;color:#fff;background:radial-gradient(circle at 85% 20%,#e0369a99,transparent 55%),linear-gradient(135deg,#24135f,#4b27b8);box-shadow:var(--golge);overflow:hidden}
+#vitrin button{background:#fff;color:#24135f;border:0;font-weight:800}
+#vitrin .kutu{margin:0 18% 0 0}#vitrin .disk{transform:translateX(24%);animation:don 14s linear infinite}
+@keyframes don{to{transform:translateX(24%) rotate(360deg)}}
+#ara{width:100%;font-size:18px;padding:17px 22px;border-radius:18px;box-shadow:var(--golge);margin-bottom:14px}
+#sayi{color:var(--soluk);margin:22px 0}
+#raf{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:40px 34px}
+.cd{all:unset;cursor:pointer;display:block}.cd:focus-visible{outline:3px solid var(--iki);outline-offset:6px}
+.kutu{position:relative;aspect-ratio:1;margin-bottom:14px}
+.kapak,.disk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kapak{border-radius:6px;display:grid;place-items:center;padding:14px;text-align:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(145deg,#5a32e0,#e0369a);box-shadow:var(--golge);transition:transform .3s}
+.disk{inset:3%;width:94%;height:94%;border-radius:50%;background:conic-gradient(#d9dbe8,#9fd8e8,#e6c4ee,#d9dbe8,#f3e2a9,#d9dbe8) center/cover;transition:transform .45s;-webkit-mask:radial-gradient(circle,#0000 9%,#000 9.5%);mask:radial-gradient(circle,#0000 9%,#000 9.5%)}
+.cd:hover .disk,.cd:focus-visible .disk{transform:translateX(22%) rotate(90deg)}.cd:hover .kapak{transform:translateY(-6px)}
+.cd b,.cd small{display:block}small{color:var(--soluk)}
+dialog{width:min(780px,94vw);max-height:92vh;border:1px solid var(--cizgi);border-radius:24px;background:var(--kart);color:var(--yazi);padding:clamp(18px,4vw,36px);box-shadow:var(--golge)}
+dialog::backdrop{background:#07081599;backdrop-filter:blur(8px)}
+.resimler{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+.resimler img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:var(--bg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px}dt{color:var(--soluk)}dd{margin:0}
+ol{padding-left:28px}li{padding:8px 0;border-bottom:1px solid var(--cizgi)}li span{float:right;color:var(--soluk)}
+.alanlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+label{display:grid;gap:4px;font-size:14px;color:var(--soluk)}label input,label select,textarea{color:var(--yazi);background:var(--bg);width:100%}
+#baskilar button{display:flex;gap:12px;align-items:center;width:100%;text-align:left}#baskilar img{width:52px;height:52px;object-fit:cover;border-radius:6px}
+footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--cizgi)}
+@media(max-width:640px){#vitrin{grid-template-columns:1fr}#raf{grid-template-columns:repeat(2,1fr);gap:30px 26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -48,6 +54,7 @@ label input,label select,textarea{color:var(--yazi);background:var(--bg);width:1
   <button id="tara">Kamerayla tara</button>
   <button id="yeni" class="ana">CD ekle</button>
 </header>
+<section id="vitrin"></section>
 <input id="ara" type="search" placeholder="Sanatçı, albüm, şarkı veya barkod ara">
 <div class="sira">
   <button class="sekme" data-yer="raf" aria-pressed="true">Sahip olduklarım</button>
@@ -62,18 +69,21 @@ label input,label select,textarea{color:var(--yazi);background:var(--bg);width:1
 <p id="sayi"></p>
 <div id="raf"></div>
 <p id="durum" role="status"></p>
-<div class="sira" style="margin-top:32px">
+<footer class="sira">
+  <input type="password" id="token" placeholder="Discogs token" autocomplete="off">
+  <button id="tokenKaydet">Token kaydet</button>
   <button id="indir">Yedeği indir</button>
   <label>Yedek yükle <input type="file" id="yukle" accept=".json"></label>
-</div>
+  <small>Albüm verileri <a href="https://www.discogs.com" style="color:inherit">Discogs</a> kaynaklıdır.</small>
+</footer>
 </main>
 
 <dialog id="detay"></dialog>
 
 <dialog id="ekle">
   <div class="sira">
-    <input id="kod" inputmode="numeric" placeholder="Barkod numarası">
-    <button type="button" id="bul" class="ana">Barkoddan bul</button>
+    <input id="kod" placeholder="Barkod, sanatçı veya albüm">
+    <button type="button" id="bul" class="ana">Discogs'ta ara</button>
     <button type="button" id="kapat">Kapat</button>
   </div>
   <div id="okuyucu"></div>
@@ -133,15 +143,15 @@ function ciz(){
     el.innerHTML=`<option value="">${el.dataset.ad}</option>`+d.map(x=>`<option>${temiz(x)}</option>`).join('');
     el.value=d.includes(v)?v:'';
   }
-  const g=liste();
+  const g=liste(); vitrin();
   $('sayi').textContent=g.length+' CD gösteriliyor';
-  $('raf').innerHTML=g.map(c=>`<button class="cd" data-id="${temiz(c.id)}"><div class="kutu"><div class="disk"></div>${c.resim.on?`<img class="kapak" src="${temiz(c.resim.on)}" alt="">`:`<div class="kapak">${temiz(c.album)}</div>`}</div><b>${temiz(c.album)}</b><small>${temiz(c.sanatci)}<br>${temiz([c.yil,c.format,c.baski].filter(Boolean).join(', '))}</small></button>`).join('')
+  $('raf').innerHTML=g.map(c=>`<button class="cd" data-id="${temiz(c.id)}"><div class="kutu">${disk(c)}${c.resim.on?`<img class="kapak" src="${temiz(c.resim.on)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="kapak">${temiz(c.album)}</div>`}</div><b>${temiz(c.album)}</b><small>${temiz(c.sanatci)}<br>${temiz([c.yil,c.format,c.baski].filter(Boolean).join(', '))}</small></button>`).join('')
     ||'<p>Burada henüz CD yok. "CD ekle" ya da "Kamerayla tara" ile başla.</p>';
 }
 function goster(c){
   const d=$('detay');
   d.innerHTML=`<h2>${temiz(c.album)}</h2><p>${temiz(c.sanatci)}</p>
-  <div class="resimler">${Object.entries(RESIM).filter(([k])=>c.resim[k]).map(([k,ad])=>`<figure style="margin:0"><img src="${temiz(c.resim[k])}" alt="${ad}" onerror="this.parentNode.remove()"><small>${ad}</small></figure>`).join('')}</div>
+  <div class="resimler">${Object.entries(RESIM).filter(([k])=>c.resim[k]).map(([k,ad])=>`<figure style="margin:0"><img src="${temiz(c.resim[k])}" alt="${ad}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${ad}</small></figure>`).join('')}</div>
   <dl>${Object.entries(ALAN).slice(2).filter(([k])=>c[k]).map(([k,ad])=>`<dt>${ad.split(' (')[0]}</dt><dd>${temiz(c[k])}</dd>`).join('')}</dl>
   <ol>${(c.sarkilar||'').split('\n').filter(Boolean).map(s=>{const [ad,sure]=s.split('|');return `<li>${temiz(ad)}<span>${temiz(sure)}</span></li>`}).join('')}</ol>
   <div class="sira"><button id="duzenle">Düzenle</button><button id="sil">Sil</button><button onclick="detay.close()" class="ana">Kapat</button></div>`;
@@ -179,42 +189,56 @@ async function tara(){
   }catch{tarayici=null; $('bilgi').textContent='Kamera açılamadı. İzin ver ya da barkodu elle yaz.'}
 }
 async function api(yol){
-  const r=await fetch('https://musicbrainz.org/ws/2/'+yol+'&fmt=json');
-  if(!r.ok) throw 0;
+  let token; try{token=localStorage.getItem('token')}catch{}
+  token=token||$('token').value.trim();
+  if(!token) throw new Error('Önce sayfanın altına Discogs tokenini yazıp kaydet.');
+  const r=await fetch(`https://api.discogs.com/${yol}${yol.includes('?')?'&':'?'}token=${encodeURIComponent(token)}`)
+    .catch(()=>{throw new Error('Discogs\'a ulaşılamadı.')});
+  if(!r.ok) throw new Error(r.status===401?'Token geçersiz.':r.status===429?'Çok fazla istek. Bir dakika bekle.':'Discogs hata verdi: '+r.status);
   return r.json();
 }
 async function bul(){
-  const kod=$('kod').value.replace(/\D/g,'');
-  if(!kod){$('bilgi').textContent='Barkod numarasını yaz.';return}
-  F('barkod').value=kod; $('bul').disabled=true; $('bilgi').textContent='Aranıyor...';
+  const q=$('kod').value.trim(); if(!q){$('bilgi').textContent='Barkod ya da isim yaz.';return}
+  const kod=/^[\d\s-]{8,}$/.test(q)?q.replace(/\D/g,''):'';
+  if(kod) F('barkod').value=kod;
+  $('bul').disabled=true; $('bilgi').textContent='Aranıyor...'; $('baskilar').innerHTML='';
   try{
-    const r=(await api('release?query=barcode:'+kod)).releases;
+    const r=(await api('database/search?type=release&format=CD&per_page=12&'+(kod?'barcode=':'q=')+encodeURIComponent(kod||q))).results;
     $('bilgi').textContent=r.length?'Elindeki baskıyı seç:':'Bulunamadı. Bilgileri elle girebilirsin.';
-    if(cds.some(c=>c.barkod===kod&&c.yer==='raf')) $('bilgi').textContent='Bu barkod rafında zaten var. '+$('bilgi').textContent;
-    $('baskilar').innerHTML='';
-    r.slice(0,8).forEach(a=>{
-      const b=document.createElement('button'), l=a['label-info']?.[0];
-      b.type='button';
-      b.textContent=[a.title,a.country,a.date,l?.label?.name,l?.['catalog-number'],a.disambiguation].filter(Boolean).join(', ');
-      b.onclick=()=>sec(a,l);
-      $('baskilar').append(b);
-    });
-  }catch{$('bilgi').textContent='MusicBrainz\'e ulaşılamadı. Biraz sonra tekrar dene.'}
-  await bekle(1100); $('bul').disabled=false;
+    if(kod&&cds.some(c=>c.barkod===kod&&c.yer==='raf')) $('bilgi').textContent='Bu CD rafında zaten var. '+$('bilgi').textContent;
+    for(const a of r){
+      const b=document.createElement('button'); b.type='button';
+      b.innerHTML=`${a.thumb?`<img src="${temiz(a.thumb)}" alt="" referrerpolicy="no-referrer">`:''}<span>${temiz(a.title)}<br><small>${temiz([a.country,a.year,a.label?.[0],a.catno,a.format?.join(' ')].filter(Boolean).join(', '))}</small></span>`;
+      b.onclick=()=>sec(a.id); $('baskilar').append(b);
+    }
+  }catch(e){$('bilgi').textContent=e.message}
+  $('bul').disabled=false;
 }
-async function sec(a,l){
-  const url=`https://coverartarchive.org/release/${a.id}/`;
-  doldur({sanatci:(a['artist-credit']||[]).map(x=>x.name+(x.joinphrase||'')).join(''),album:a.title,yil:(a.date||'').slice(0,4),ulke:a.country||'',sirket:l?.label?.name||'',katalog:l?.['catalog-number']||'',baski:a.disambiguation||'',format:a.media?.[0]?.format||'CD',resim:{on:url+'front-500',arka:url+'back-500'}});
+async function sec(no){
+  $('bilgi').textContent='Albüm bilgileri alınıyor...';
   try{
-    await bekle(1100);
-    const d=await api(`release/${a.id}?inc=recordings`);
-    doldur({sarkilar:d.media.flatMap(m=>m.tracks||[]).map(t=>{const s=Math.round(t.length/1000);return t.title+(s?` | ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'')}).join('\n')});
-    $('bilgi').textContent='Bilgileri kontrol edip kaydet. Yıl, seçtiğin baskının yılıdır.';
-  }catch{$('bilgi').textContent='Şarkılar alınamadı; elle ekleyebilirsin.'}
+    const d=await api('releases/'+no), l=d.labels?.[0], f=d.formats?.[0];
+    const on=d.images?.find(i=>i.type==='primary')||d.images?.[0], arka=d.images?.find(i=>i!==on);
+    resim={};
+    doldur({sanatci:(d.artists||[]).map(x=>x.name.replace(/ \(\d+\)$/,'')).join(', '),album:d.title,yil:d.year||'',tur:(d.genres||[]).join(', '),format:f?.name||'CD',ulke:d.country||'',sirket:l?.name||'',katalog:l?.catno||'',baski:(f?.descriptions||[]).join(', '),
+      sarkilar:(d.tracklist||[]).filter(t=>t.type_==='track').map(t=>t.title+(t.duration?' | '+t.duration:'')).join('\n'),resim:{on:on?.uri||'',arka:arka?.uri||''}});
+    $('baskilar').innerHTML=''; $('bilgi').textContent='Kontrol edip kaydet. İkinci resim arka kapak değilse değiştir.';
+  }catch(e){$('bilgi').textContent=e.message}
 }
-
+function vitrin(){
+  const g=cds.filter(c=>c.yer==='raf'), c=g[gun%(g.length||1)];
+  const say=k=>new Set(g.map(x=>x[k]).filter(Boolean)).size;
+  $('vitrin').innerHTML=`<div><p>${c?'Raftan bugünün seçimi':'Koleksiyonun burada başlıyor'}</p><h2>${c?temiz(c.album):'İlk CD’ni rafa koy'}</h2><p>${c?temiz(c.sanatci):'Barkodu tarat, gerisini Discogs doldursun.'}</p><button id="vAc">${c?'Albümü aç':'CD ekle'}</button>${c?`<p>${g.length} CD, ${say('sanatci')} sanatçı, ${say('sirket')} plak şirketi</p>`:''}</div><div class="kutu">${disk(c)}${c?.resim.on?`<img class="kapak" src="${temiz(c.resim.on)}" alt="" referrerpolicy="no-referrer">`:`<div class="kapak">${temiz(c?.album||'CD Rafım')}</div>`}</div>`;
+  $('vAc').onclick=()=>c?goster(c):ac();
+}
+const gun=Math.floor(Date.now()/864e5);
+const disk=c=>`<div class="disk"${c?.resim.disk?` style="background-image:url('${temiz(encodeURI(c.resim.disk))}')"`:''}></div>`;
+$('tokenKaydet').onclick=()=>{
+  try{localStorage.setItem('token',$('token').value.trim());$('token').value='';$('durum').textContent='Token bu tarayıcıya kaydedildi.'}
+  catch{$('durum').textContent='Token kaydedilemedi.'}
+};
 $('alanlar').innerHTML=Object.entries(ALAN).map(([k,ad])=>`<label>${ad}<input name="${k}" ${k==='sanatci'||k==='album'?'required':''}></label>`).join('')+'<label>Liste<select name="yer"><option value="raf">Sahip olduklarım</option><option value="istek">İstek listem</option></select></label>';
-$('yuklemeler').innerHTML=Object.entries(RESIM).map(([k,ad])=>`<label>${ad}<input type="file" accept="image/*" data-r="${k}"><img id="o_${k}" alt="${ad}" width="90" hidden></label>`).join('');
+$('yuklemeler').innerHTML=Object.entries(RESIM).map(([k,ad])=>`<label>${ad}<input type="file" accept="image/*" data-r="${k}"><img id="o_${k}" alt="${ad}" width="90" referrerpolicy="no-referrer" hidden></label>`).join('');
 $('yuklemeler').onchange=async e=>{
   const k=e.target.dataset.r, f=e.target.files[0]; if(!f)return;
   try{
